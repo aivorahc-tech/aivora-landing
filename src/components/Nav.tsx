@@ -45,7 +45,7 @@ export function Nav() {
     >
       <div className="mx-auto flex h-16 max-w-shell items-center justify-between px-5 sm:px-8">
         <a href="#top" className="flex items-center" aria-label="Aivora HC home">
-          <AivoraLogo size="md" />
+          <AivoraLogo size="xl" />
         </a>
 
         <nav className="hidden items-center gap-8 lg:flex">

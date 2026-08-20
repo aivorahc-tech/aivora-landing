@@ -35,7 +35,7 @@ export function Footer() {
       <div className="mx-auto max-w-shell px-5 py-14 sm:px-8">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_repeat(3,1fr)]">
           <div>
-            <AivoraLogo size="sm" />
+            <AivoraLogo size="lg" />
             <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-ink-400">
               AI-powered human capital advisory. One client context, twenty-seven studios,
               board-ready deliverables under your brand.
