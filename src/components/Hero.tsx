@@ -42,14 +42,14 @@ export function Hero() {
         />
         <motion.div
           style={{ y: orbY }}
-          className="absolute left-1/2 top-[-18rem] h-[42rem] w-[42rem] -translate-x-1/2 rounded-full bg-brand/[0.17] blur-[150px]"
+          className="absolute left-1/2 top-[-18rem] h-[42rem] w-[42rem] -translate-x-1/2 rounded-full bg-brand/[0.14] blur-[150px]"
         />
         <motion.div
           style={{ y: orbY }}
-          className="absolute -left-40 top-40 h-[26rem] w-[26rem] rounded-full bg-accent-ai/[0.09] blur-[140px]"
+          className="absolute -left-40 top-40 h-[26rem] w-[26rem] rounded-full bg-accent-ai/[0.08] blur-[140px]"
         />
         {/* Horizon line — grounds the composition and hides the grid's bottom edge. */}
-        <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-ink-800 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-white via-white/70 to-transparent" />
       </div>
 
       <div className="relative mx-auto max-w-shell px-5 sm:px-8">
@@ -63,16 +63,16 @@ export function Hero() {
 
           <Reveal delay={0.08}>
             <h1 className="mt-6 text-display font-bold">
-              <span className="text-mist-100">One client context.</span>
+              <span className="text-ink-900">One client context.</span>
               <br />
               <span className="text-gradient">Board-ready in minutes.</span>
             </h1>
           </Reveal>
 
           <Reveal delay={0.16}>
-            <p className="mx-auto mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-mist-500 sm:text-lg">
+            <p className="mx-auto mt-6 max-w-xl text-[1.0625rem] leading-relaxed text-ink-500 sm:text-lg">
               Capture the engagement once. Twenty-seven HC studios turn it into sourced,
-              board-grade deliverables — exported under your brand, not a chat transcript
+              board-grade deliverables, exported under your brand, not a chat transcript
               you still have to rewrite.
             </p>
           </Reveal>
@@ -88,7 +88,7 @@ export function Hero() {
               </a>
               <a
                 href="#how"
-                className="inline-flex items-center gap-2 rounded-xl border border-ink-400 px-7 py-3.5 font-medium text-mist-300 transition-colors hover:border-mist-700 hover:text-mist-100"
+                className="inline-flex items-center gap-2 rounded-xl border border-line-strong px-7 py-3.5 font-medium text-ink-700 transition-colors hover:border-brand/40 hover:text-ink-900"
               >
                 See how it works
               </a>
@@ -96,7 +96,7 @@ export function Hero() {
           </Reveal>
 
           <Reveal delay={0.32}>
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-mist-700">
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-ink-400">
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck className="h-3.5 w-3.5 text-accent-ai" /> Every claim carries its source
               </span>
@@ -122,18 +122,18 @@ export function Hero() {
             style={{ y: floatA }}
             className="panel absolute -left-[11rem] top-1/3 hidden w-40 p-3 shadow-panel xl:block"
           >
-            <div className="text-[10px] uppercase tracking-wider text-mist-700">Turnaround</div>
-            <div className="mt-0.5 text-lg font-bold text-mist-100">9 minutes</div>
-            <div className="text-[10px] text-mist-700">from brief to deck</div>
+            <div className="text-[11px] uppercase tracking-wider text-ink-400">Turnaround</div>
+            <div className="mt-0.5 text-lg font-bold text-ink-900">9 minutes</div>
+            <div className="text-[11px] text-ink-400">from brief to deck</div>
           </motion.div>
 
           <motion.div
             style={{ y: floatB }}
             className="panel absolute -right-[11rem] bottom-1/4 hidden w-40 p-3 shadow-panel xl:block"
           >
-            <div className="text-[10px] uppercase tracking-wider text-mist-700">Evidence trail</div>
+            <div className="text-[11px] uppercase tracking-wider text-ink-400">Evidence trail</div>
             <div className="mt-0.5 text-lg font-bold text-accent-ai">100%</div>
-            <div className="text-[10px] text-mist-700">of claims sourced</div>
+            <div className="text-[11px] text-ink-400">of claims sourced</div>
           </motion.div>
         </motion.div>
       </div>

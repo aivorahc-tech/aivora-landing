@@ -7,35 +7,41 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Light surfaces. `paper` runs white -> faint blue tint, so alternating
+        // section bands read as depth without ever leaving white.
+        paper: {
+          DEFAULT: '#FFFFFF',
+          50: '#FAFBFC',
+          100: '#F3F7FD',
+          200: '#E9F0FA',
+        },
+        line: {
+          DEFAULT: '#E4EBF4',
+          strong: '#CFDCEC',
+        },
+        // Text, darkest to lightest.
+        ink: {
+          900: '#0B1220',
+          700: '#33415A',
+          500: '#5F6B7A',
+          400: '#8A96A7',
+        },
         brand: {
           DEFAULT: '#0060FF', // logo / marketing blue
+          tint: '#EAF2FE',
           mid: '#5B96F5',
           strong: '#175FCC',
           deep: '#0D3C82',
         },
         accent: {
-          DEFAULT: '#2E7DFA', // in-product action accent (dark)
-          hover: '#5B96F5',
-          ai: '#17BFA0', // AI accent (dark)
-        },
-        ink: {
-          900: '#070B13', // deepest section band
-          800: '#0B1220', // page background
-          700: '#131C29',
-          600: '#1B2431', // panel
-          500: '#222E3E', // hairline / divider
-          400: '#2A3648', // border
-        },
-        mist: {
-          100: '#F5F7FA', // primary text
-          300: '#B7C0CE',
-          500: '#8C96A6', // secondary text
-          700: '#5A6474',
+          DEFAULT: '#175FCC', // action accent for light surfaces
+          hover: '#0060FF',
+          ai: '#0F9C82', // AI accent for light surfaces
         },
         signal: {
-          warn: '#C97A1E',
-          ok: '#2E9E5B',
-          risk: '#D14343',
+          warn: '#B26A15',
+          ok: '#238049',
+          risk: '#C0342F',
         },
       },
       fontFamily: {
@@ -52,9 +58,10 @@ export default {
         shell: '76rem',
       },
       boxShadow: {
-        panel: '0 24px 64px -24px rgba(0,0,0,0.75)',
-        glow: '0 0 32px rgba(46,125,250,0.28)',
-        'glow-ai': '0 0 32px rgba(23,191,160,0.25)',
+        panel: '0 18px 48px -20px rgba(11,18,32,0.16)',
+        lift: '0 2px 6px -1px rgba(11,18,32,0.06), 0 12px 32px -12px rgba(11,18,32,0.12)',
+        glow: '0 6px 20px -6px rgba(23,95,204,0.45)',
+        'glow-ai': '0 6px 20px -6px rgba(15,156,130,0.35)',
       },
       keyframes: {
         marquee: {

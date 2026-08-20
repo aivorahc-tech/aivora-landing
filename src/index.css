@@ -21,7 +21,7 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   html {
@@ -35,7 +35,7 @@
   }
 
   body {
-    @apply bg-ink-800 text-mist-100 font-sans antialiased;
+    @apply bg-white text-ink-900 font-sans antialiased;
     overflow-x: hidden;
   }
 
@@ -52,8 +52,8 @@
   }
 
   ::selection {
-    background: rgba(46, 125, 250, 0.32);
-    color: #f5f7fa;
+    background: rgba(0, 96, 255, 0.16);
+    color: #0b1220;
   }
 
   /* Anchor targets clear the fixed nav. */
@@ -65,21 +65,21 @@
     width: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #070b13;
+    background: #f3f7fd;
   }
   ::-webkit-scrollbar-thumb {
-    background: #222e3e;
+    background: #cfdcec;
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #2a3648;
+    background: #b6c8de;
   }
 }
 
 @layer components {
   /* Hairline-bordered dark panel used for every card and mock surface. */
   .panel {
-    @apply rounded-2xl border border-ink-500 bg-ink-600/70 backdrop-blur-sm;
+    @apply rounded-2xl border border-line bg-white shadow-lift;
   }
 
   .eyebrow {
@@ -88,14 +88,14 @@
 
   /* Faint blueprint grid — the page's recurring background texture. */
   .grid-texture {
-    background-image: linear-gradient(to right, rgba(34, 46, 62, 0.6) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(34, 46, 62, 0.6) 1px, transparent 1px);
+    background-image: linear-gradient(to right, rgba(23, 95, 204, 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(23, 95, 204, 0.09) 1px, transparent 1px);
     background-size: 64px 64px;
   }
 
   .text-gradient {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(100deg, #ffffff 0%, #e3eaf5 34%, #78a8f7 74%, #2e7dfa 100%);
+    background-image: linear-gradient(100deg, #0b1220 0%, #123f8f 42%, #0060ff 100%);
   }
 
   /* Edge-fade for marquees and long scroll strips. */

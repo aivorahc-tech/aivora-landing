@@ -4,7 +4,7 @@ interface AivoraLogoProps {
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
   variant?: 'full' | 'mark'
   className?: string
-  /** Fill override. Defaults to white — this page is dark end to end. */
+  /** Fill override. Defaults to brand blue: this page is white end to end. */
   color?: string
 }
 
@@ -43,7 +43,7 @@ function LogoType({ height, fill }: { height: number; fill: string }) {
   )
 }
 
-export function AivoraLogo({ size = 'sm', variant = 'full', className, color = '#FFFFFF' }: AivoraLogoProps) {
+export function AivoraLogo({ size = 'sm', variant = 'full', className, color = '#0060FF' }: AivoraLogoProps) {
   const { markH, wordH } = sizeMap[size]
 
   if (variant === 'mark') {

@@ -15,7 +15,7 @@ const AFTER = [
   'Captured once in onboarding; every studio and brief reads from it',
   'A first full draft in minutes, from the same context',
   'Benchmarks pulled from stored profiles with the source attached',
-  'Export renders straight into your brand kit — PPTX, PDF, DOCX',
+  'Export renders straight into your brand kit: PPTX, PDF, DOCX',
   'Every claim carries its evidence, so the partner can defend it',
 ]
 
@@ -47,12 +47,12 @@ export function Problem() {
                 <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-signal-risk/30 bg-signal-risk/10">
                   <X className="h-3.5 w-3.5 text-signal-risk" />
                 </span>
-                <h3 className="text-[15px] font-bold text-mist-100">Without Aivora</h3>
+                <h3 className="text-[16px] font-bold text-ink-900">Without Aivora</h3>
               </div>
               <ul className="mt-5 space-y-3.5">
                 {BEFORE.map((t, i) => (
                   <Reveal key={t} delay={i * 0.05}>
-                    <li className="flex gap-3 text-[13.5px] leading-relaxed text-mist-500">
+                    <li className="flex gap-3 text-[14.5px] leading-relaxed text-ink-500">
                       <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-signal-risk/60" />
                       {t}
                     </li>
@@ -80,12 +80,12 @@ export function Problem() {
                 <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-accent-ai/30 bg-accent-ai/12">
                   <Check className="h-3.5 w-3.5 text-accent-ai" />
                 </span>
-                <h3 className="text-[15px] font-bold text-mist-100">With Aivora</h3>
+                <h3 className="text-[16px] font-bold text-ink-900">With Aivora</h3>
               </div>
               <ul className="relative mt-5 space-y-3.5">
                 {AFTER.map((t, i) => (
                   <Reveal key={t} delay={i * 0.05}>
-                    <li className="flex gap-3 text-[13.5px] leading-relaxed text-mist-300">
+                    <li className="flex gap-3 text-[14.5px] leading-relaxed text-ink-700">
                       <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-ai" />
                       {t}
                     </li>

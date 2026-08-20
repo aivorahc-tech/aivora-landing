@@ -18,7 +18,7 @@ export function FAQ() {
           lede="Mostly about where the numbers come from, and whether the output survives contact with a board."
         />
 
-        <div className="mt-12 divide-y divide-ink-500 border-y border-ink-500">
+        <div className="mt-12 divide-y divide-line border-y border-line">
           {FAQS.map((f, i) => {
             const on = i === open
             return (
@@ -32,8 +32,8 @@ export function FAQ() {
                   >
                     <span
                       className={cn(
-                        'text-[15px] font-semibold transition-colors',
-                        on ? 'text-accent' : 'text-mist-100',
+                        'text-[16px] font-semibold transition-colors',
+                        on ? 'text-accent' : 'text-ink-900',
                       )}
                     >
                       {f.q}
@@ -41,7 +41,7 @@ export function FAQ() {
                     <Plus
                       className={cn(
                         'mt-0.5 h-4 w-4 shrink-0 transition-transform duration-300',
-                        on ? 'rotate-45 text-accent' : 'text-mist-700',
+                        on ? 'rotate-45 text-accent' : 'text-ink-400',
                       )}
                     />
                   </button>
@@ -56,7 +56,7 @@ export function FAQ() {
                         transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                         className="overflow-hidden"
                       >
-                        <p className="pb-6 pr-10 text-[14px] leading-relaxed text-mist-500">{f.a}</p>
+                        <p className="pb-6 pr-10 text-[15px] leading-relaxed text-ink-500">{f.a}</p>
                       </motion.div>
                     )}
                   </AnimatePresence>

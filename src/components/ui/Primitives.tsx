@@ -67,8 +67,8 @@ export function Backdrop({
   const a = useParallax<HTMLDivElement>({ distance: 140, direction: -1 })
   const b = useParallax<HTMLDivElement>({ distance: 220, direction: 1 })
 
-  const orbA = variant === 'teal' ? 'bg-accent-ai/[0.13]' : 'bg-brand/[0.16]'
-  const orbB = variant === 'blue' ? 'bg-brand-deep/[0.18]' : 'bg-accent-ai/[0.10]'
+  const orbA = variant === 'teal' ? 'bg-accent-ai/[0.10]' : 'bg-brand/[0.13]'
+  const orbB = variant === 'blue' ? 'bg-brand-mid/[0.16]' : 'bg-accent-ai/[0.09]'
 
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -115,11 +115,11 @@ export function SectionHeading({
         <span className="eyebrow">{eyebrow}</span>
       </Reveal>
       <Reveal delay={0.06}>
-        <h2 className="mt-3 text-headline font-bold text-mist-100">{title}</h2>
+        <h2 className="mt-3 text-headline font-bold text-ink-900">{title}</h2>
       </Reveal>
       {lede && (
         <Reveal delay={0.12}>
-          <p className="mt-4 text-[1.0625rem] leading-relaxed text-mist-500">{lede}</p>
+          <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-500">{lede}</p>
         </Reveal>
       )}
     </div>
@@ -184,20 +184,20 @@ export function BrowserFrame({
 }) {
   const glow =
     tint === 'teal'
-      ? 'shadow-[0_40px_120px_-40px_rgba(23,191,160,0.35)]'
+      ? 'shadow-[0_28px_70px_-30px_rgba(15,156,130,0.30)]'
       : tint === 'blue'
-        ? 'shadow-[0_40px_120px_-40px_rgba(46,125,250,0.42)]'
+        ? 'shadow-[0_28px_70px_-30px_rgba(23,95,204,0.30)]'
         : 'shadow-panel'
 
   return (
-    <div className={cn('overflow-hidden rounded-2xl border border-ink-400 bg-ink-900', glow, className)}>
-      <div className="flex items-center gap-3 border-b border-ink-500 bg-ink-700/80 px-4 py-2.5">
+    <div className={cn('overflow-hidden rounded-2xl border border-line-strong bg-white', glow, className)}>
+      <div className="flex items-center gap-3 border-b border-line bg-paper-100 px-4 py-2.5">
         <div className="flex gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#D14343]/70" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#C97A1E]/70" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#2E9E5B]/70" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#E0645F]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#E0A94E]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#5FBE85]" />
         </div>
-        <div className="mx-auto flex items-center gap-2 rounded-md bg-ink-800/80 px-3 py-1 text-[11px] text-mist-700">
+        <div className="mx-auto flex items-center gap-2 rounded-md border border-line bg-white px-3 py-1 text-[12px] text-ink-400">
           <svg viewBox="0 0 24 24" className="h-3 w-3 text-accent-ai" fill="none" stroke="currentColor" strokeWidth="2.4">
             <rect x="4" y="10" width="16" height="10" rx="2" />
             <path d="M8 10V7a4 4 0 0 1 8 0v3" />
@@ -215,7 +215,7 @@ export function Pill({ children, className }: { children: ReactNode; className?:
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-semibold',
+        'inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[12px] font-semibold',
         className,
       )}
     >

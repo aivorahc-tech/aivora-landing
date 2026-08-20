@@ -25,7 +25,7 @@ function Marquee() {
             {[...row, ...row].map((s, i) => (
               <span
                 key={`${s.name}-${i}`}
-                className="whitespace-nowrap rounded-full border border-ink-500 bg-ink-600/50 px-4 py-2 text-[13px] text-mist-500"
+                className="whitespace-nowrap rounded-full border border-line bg-white px-4 py-2 text-[14px] text-ink-500 shadow-sm"
               >
                 {s.name}
               </span>
@@ -46,7 +46,7 @@ export function Studios() {
   )
 
   return (
-    <section id="studios" className="relative overflow-hidden py-24 sm:py-32">
+    <section id="studios" className="relative overflow-hidden bg-paper-50 py-24 sm:py-32">
       <Backdrop variant="teal" grid={false} />
 
       <div className="relative mx-auto max-w-shell px-5 sm:px-8">
@@ -72,8 +72,8 @@ export function Studios() {
                   onClick={() => setCat(c)}
                   aria-pressed={on}
                   className={cn(
-                    'relative rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition-colors',
-                    on ? 'text-white' : 'text-mist-500 hover:text-mist-300',
+                    'relative rounded-full px-3.5 py-1.5 text-[13.5px] font-medium transition-colors',
+                    on ? 'text-white' : 'text-ink-500 hover:text-ink-700',
                   )}
                 >
                   {on && (
@@ -86,7 +86,7 @@ export function Studios() {
                   <span className="relative">
                     {c}
                     {c !== 'All' && (
-                      <span className={cn('ml-1.5 text-[10px]', on ? 'text-white/70' : 'text-mist-700')}>
+                      <span className={cn('ml-1.5 text-[11px]', on ? 'text-white/70' : 'text-ink-400')}>
                         {STUDIOS.filter(s => s.category === c).length}
                       </span>
                     )}
@@ -108,15 +108,15 @@ export function Studios() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.96 }}
                 transition={{ duration: 0.34, delay: Math.min(i * 0.02, 0.2), ease: [0.22, 1, 0.36, 1] }}
-                className="group flex h-full flex-col rounded-xl border border-ink-500 bg-ink-600/50 p-4 transition-colors hover:border-accent/30 hover:bg-ink-600"
+                className="group flex h-full flex-col rounded-xl border border-line bg-white p-4 transition-all hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-lift"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-[14px] font-bold leading-snug text-mist-100 transition-colors group-hover:text-accent">
+                  <h3 className="text-[15px] font-bold leading-snug text-ink-900 transition-colors group-hover:text-accent">
                     {s.name}
                   </h3>
                   <span
                     className={cn(
-                      'shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold',
+                      'shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-semibold',
                       TIER_STYLES[s.tier],
                     )}
                   >
@@ -124,11 +124,11 @@ export function Studios() {
                   </span>
                 </div>
 
-                <p className="mt-2 flex-1 text-[12.5px] leading-relaxed text-mist-500">{s.description}</p>
+                <p className="mt-2 flex-1 text-[13.5px] leading-relaxed text-ink-500">{s.description}</p>
 
-                <div className="mt-3 flex items-center justify-between border-t border-ink-500 pt-2.5">
-                  <span className="text-[10px] uppercase tracking-wider text-mist-700">{s.category}</span>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-mist-500">
+                <div className="mt-3 flex items-center justify-between border-t border-line pt-2.5">
+                  <span className="text-[11px] uppercase tracking-wider text-ink-400">{s.category}</span>
+                  <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-ink-500">
                     <Coins className="h-3 w-3 text-accent/70" />
                     {s.credits === 0 ? 'Free to run' : `${s.credits} credits`}
                   </span>
@@ -139,7 +139,7 @@ export function Studios() {
         </motion.div>
 
         <Reveal>
-          <p className="mt-8 text-center text-[13px] text-mist-700">
+          <p className="mt-8 text-center text-[14px] text-ink-400">
             Showing {shown.length} of {STUDIOS.length} studios
             {cat !== 'All' && (
               <>
@@ -149,7 +149,7 @@ export function Studios() {
                   onClick={() => setCat('All')}
                   className="font-semibold text-accent hover:text-accent-hover"
                 >
-                  {cat} — show all
+                  {cat}, show all
                 </button>
               </>
             )}

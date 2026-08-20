@@ -52,9 +52,9 @@ export const STUDIO_CATEGORIES = [
 ]
 
 export const TIER_STYLES: Record<Tier, string> = {
-  Starter: 'text-mist-300 bg-white/[0.04] border-ink-400',
+  Starter: 'text-ink-500 bg-paper-100 border-line-strong',
   Professional: 'text-accent bg-accent/10 border-accent/25',
-  Enterprise: 'text-[#A78BFA] bg-[#A78BFA]/10 border-[#A78BFA]/25',
+  Enterprise: 'text-[#6D4AC7] bg-[#6D4AC7]/[0.08] border-[#6D4AC7]/25',
   Advisory: 'text-accent-ai bg-accent-ai/10 border-accent-ai/25',
 }
 
@@ -107,11 +107,11 @@ export const PLANS: Plan[] = [
 export const FAQS = [
   {
     q: 'Does the AI invent the numbers?',
-    a: 'No. Every studio runs against the client context you captured in onboarding plus whatever evidence you uploaded — policies, survey exports, org charts, benchmark profiles. Claims in the output carry an evidence trail back to the source, and anything the model could not ground is flagged rather than filled in.',
+    a: 'No. Every studio runs against the client context you captured in onboarding plus whatever evidence you uploaded: policies, survey exports, org charts, benchmark profiles. Claims in the output carry an evidence trail back to the source, and anything the model could not ground is flagged rather than filled in.',
   },
   {
     q: 'What exactly comes out the other end?',
-    a: 'A structured deliverable — executive summary, findings, a maturity or benchmark view, recommendations and a phased roadmap — rendered to PPTX, PDF or DOCX under your brand kit. Not a wall of chat text you then have to reformat.',
+    a: 'A structured deliverable: executive summary, findings, a maturity or benchmark view, recommendations and a phased roadmap, rendered to PPTX, PDF or DOCX under your brand kit. Not a wall of chat text you then have to reformat.',
   },
   {
     q: 'Do I have to re-enter the client context for every studio?',

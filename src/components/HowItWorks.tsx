@@ -29,7 +29,7 @@ const STEPS: Step[] = [
     num: '02',
     icon: Target,
     title: 'Frame the challenge',
-    desc: 'The Challenge Brief turns a messy client ask into a scoped problem — domains, questions, constraints, and the outputs the board actually wants.',
+    desc: 'The Challenge Brief turns a messy client ask into a scoped problem: domains, questions, constraints, and the outputs the board actually wants.',
     detail: ['Pre-filled from the client profile', 'Seven guided steps', 'Routes to the right studios'],
     mock: <BriefMock />,
     url: 'app.aivorahc.com/challenge-brief',
@@ -38,7 +38,7 @@ const STEPS: Step[] = [
     num: '03',
     icon: Sparkles,
     title: 'Run the studios',
-    desc: 'Each studio inherits the full context and drafts against your evidence — never a blank prompt. You watch it reason, and you can see where every number came from.',
+    desc: 'Each studio inherits the full context and drafts against your evidence, never a blank prompt. You watch it reason, and you can see where every number came from.',
     detail: ['Benchmarks from stored peer profiles', 'Claims linked to source documents', 'Ungrounded points flagged, not invented'],
     mock: <StudioRunMock />,
     url: 'app.aivorahc.com/studio/succession',
@@ -47,7 +47,7 @@ const STEPS: Step[] = [
     num: '04',
     icon: Download,
     title: 'Ship it under your brand',
-    desc: 'Out comes a structured deliverable — summary, findings, maturity view, recommendations, phased roadmap — rendered through your brand kit, ready for the room.',
+    desc: 'Out comes a structured deliverable: summary, findings, maturity view, recommendations and a phased roadmap, all rendered through your brand kit and ready for the room.',
     detail: ['PPTX, PDF and DOCX', 'Your logo, colours and fonts', 'White-label on Enterprise'],
     mock: <DeliverableMock />,
     url: 'app.aivorahc.com/exports',
@@ -79,10 +79,10 @@ function StepPanel({
           <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-accent/30 bg-accent/10">
             <step.icon className="h-4 w-4 text-accent" />
           </span>
-          <span className="font-mono text-[11px] text-mist-700">{step.num}</span>
+          <span className="font-mono text-[12px] text-ink-400">{step.num}</span>
         </div>
-        <h3 className="mt-3 text-title font-bold text-mist-100">{step.title}</h3>
-        <p className="mt-2 text-[14px] leading-relaxed text-mist-500">{step.desc}</p>
+        <h3 className="mt-3 text-title font-bold text-ink-900">{step.title}</h3>
+        <p className="mt-2 text-[15px] leading-relaxed text-ink-500">{step.desc}</p>
       </div>
 
       <motion.div
@@ -106,14 +106,14 @@ export function HowItWorks() {
   // `position: sticky` and the rail below would never pin. Backdrop clips its
   // own orbs instead.
   return (
-    <section id="how" className="relative border-y border-ink-500 bg-ink-900 py-24 sm:py-32">
+    <section id="how" className="relative border-y border-line bg-paper-100 py-24 sm:py-32">
       <Backdrop variant="blue" />
 
       <div className="relative mx-auto max-w-shell px-5 sm:px-8">
         <SectionHeading
           eyebrow="How it works"
           title="Four steps. One thread of context."
-          lede="Follow a single engagement — Meridian Gulf Holdings, 4,200 people across the GCC — from an empty workspace to a deck the board can interrogate."
+          lede="Follow a single engagement, Meridian Gulf Holdings with 4,200 people across the GCC, from an empty workspace to a deck the board can interrogate."
         />
 
         <div className="mt-16 grid gap-10 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:gap-16">
@@ -144,18 +144,18 @@ export function HowItWorks() {
                           <span
                             className={cn(
                               'flex h-8 w-8 items-center justify-center rounded-lg border transition-colors',
-                              on ? 'border-accent/40 bg-accent/15' : 'border-ink-400 bg-ink-700',
+                              on ? 'border-accent/40 bg-accent/15' : 'border-line-strong bg-paper-100',
                             )}
                           >
-                            <s.icon className={cn('h-4 w-4', on ? 'text-accent' : 'text-mist-700')} />
+                            <s.icon className={cn('h-4 w-4', on ? 'text-accent' : 'text-ink-400')} />
                           </span>
-                          <span className="font-mono text-[11px] text-mist-700">{s.num}</span>
+                          <span className="font-mono text-[12px] text-ink-400">{s.num}</span>
                         </div>
 
                         <h3
                           className={cn(
-                            'mt-3 text-[15px] font-bold transition-colors',
-                            on ? 'text-mist-100' : 'text-mist-500',
+                            'mt-3 text-[16px] font-bold transition-colors',
+                            on ? 'text-ink-900' : 'text-ink-500',
                           )}
                         >
                           {s.title}
@@ -168,10 +168,10 @@ export function HowItWorks() {
                           transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                           className="overflow-hidden"
                         >
-                          <p className="mt-2 text-[13px] leading-relaxed text-mist-500">{s.desc}</p>
+                          <p className="mt-2 text-[14px] leading-relaxed text-ink-500">{s.desc}</p>
                           <ul className="mt-3 space-y-1.5">
                             {s.detail.map(d => (
-                              <li key={d} className="flex items-center gap-2 text-[12px] text-mist-700">
+                              <li key={d} className="flex items-center gap-2 text-[13px] text-ink-400">
                                 <span className="h-1 w-1 rounded-full bg-accent-ai" />
                                 {d}
                               </li>
