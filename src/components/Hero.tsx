@@ -1,7 +1,7 @@
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { useRef } from 'react'
-import { ArrowRight, Sparkles, ShieldCheck, Clock } from 'lucide-react'
-import { BrowserFrame, Pill, Reveal } from './ui/Primitives'
+import { ArrowRight, ShieldCheck, Clock } from 'lucide-react'
+import { BrowserFrame, Reveal } from './ui/Primitives'
 import { DashboardMock } from './mock/ProductMocks'
 import { usePrefersReducedMotion } from '../lib/parallax'
 import { APP_URL } from '../lib/links'
@@ -54,15 +54,8 @@ export function Hero() {
 
       <div className="relative mx-auto max-w-shell px-5 sm:px-8">
         <motion.div style={{ y: copyY, opacity: copyOpacity }} className="mx-auto max-w-4xl text-center">
-          <Reveal>
-            <Pill className="border-accent-ai/25 bg-accent-ai/10 text-accent-ai">
-              <Sparkles className="h-3 w-3" />
-              AI-powered human capital advisory
-            </Pill>
-          </Reveal>
-
           <Reveal delay={0.08}>
-            <h1 className="mt-6 text-display font-bold">
+            <h1 className="text-display font-bold">
               <span className="text-ink-900">One client context.</span>
               <br />
               <span className="text-gradient">Board-ready in minutes.</span>
