@@ -190,8 +190,8 @@ export function BrowserFrame({
         : 'shadow-panel'
 
   return (
-    <div className={cn('overflow-hidden rounded-2xl border border-line-strong bg-white', glow, className)}>
-      <div className="flex items-center gap-3 border-b border-line bg-paper-100 px-4 py-2.5">
+    <div className={cn('overflow-hidden rounded-2xl border border-ink-900/[0.12] bg-white ring-1 ring-ink-900/[0.03]', glow, className)}>
+      <div className="flex items-center gap-3 border-b border-line-strong bg-paper-100 px-4 py-3">
         <div className="flex gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-[#E0645F]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#E0A94E]" />

@@ -380,10 +380,15 @@ export function DeliverableMock() {
 export function DashboardMock() {
   return (
     <div className="bg-white">
-      <div className="grid grid-cols-[auto_1fr] sm:grid-cols-[9.5rem_1fr]">
+      {/* A min-height keeps the hero screen from reading as a letterboxed strip
+          on wide viewports, where the content alone would not fill the frame. */}
+      <div className="grid min-h-[22rem] grid-cols-[auto_1fr] sm:min-h-[27rem] sm:grid-cols-[11rem_1fr]">
         {/* Sidebar */}
-        <aside className="hidden border-r border-line bg-paper-50 p-3 sm:block">
-          <div className="space-y-0.5">
+        <aside className="hidden flex-col border-r border-line-strong bg-paper-50 p-3.5 sm:flex">
+          <div className="px-2 pb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-ink-400">
+            Workspace
+          </div>
+          <div className="space-y-1">
             {[
               ['Advisor', Sparkles, true],
               ['Workspaces', Building2, false],
@@ -396,73 +401,95 @@ export function DashboardMock() {
                 <div
                   key={label as string}
                   className={cn(
-                    'flex items-center gap-2 rounded-lg px-2 py-1.5 text-[12px]',
-                    active ? 'bg-accent/12 font-semibold text-accent' : 'text-ink-400',
+                    'flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[12.5px]',
+                    active
+                      ? 'border border-accent/25 bg-accent/[0.08] font-semibold text-accent'
+                      : 'border border-transparent text-ink-500',
                   )}
                 >
-                  <I className="h-3.5 w-3.5" />
+                  <I className="h-4 w-4" />
                   {label as string}
                 </div>
               )
             })}
           </div>
-          <div className="mt-4 rounded-lg border border-line-strong bg-white p-2">
+
+          <div className="mt-4 rounded-xl border border-line-strong bg-white p-3">
             <div className="text-[10px] uppercase tracking-wider text-ink-400">Credits</div>
-            <div className="mt-0.5 text-sm font-bold text-ink-900">148</div>
-            <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-line">
+            <div className="mt-1 text-lg font-bold text-ink-900">148</div>
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
               <div className="h-full w-[62%] rounded-full bg-accent" />
             </div>
+            <div className="mt-1.5 text-[10px] text-ink-400">of 240 this month</div>
+          </div>
+
+          {/* Pinned to the bottom so the rail fills the taller frame. */}
+          <div className="mt-auto hidden rounded-xl border border-line-strong bg-white p-3 lg:block">
+            <div className="text-[10px] uppercase tracking-wider text-ink-400">Active client</div>
+            <div className="mt-1 text-[12.5px] font-semibold leading-tight text-ink-900">
+              Meridian Gulf Holdings
+            </div>
+            <div className="mt-0.5 text-[10px] text-ink-400">Financial Services · GCC</div>
           </div>
         </aside>
 
         {/* Main */}
-        <div className="p-4 sm:p-5">
+        <div className="flex flex-col p-5 sm:p-6">
           <div className="flex items-center justify-between">
             <div>
-              <div className="text-[14px] font-bold text-ink-900">Advisory Command Centre</div>
-              <div className="text-[11px] text-ink-400">Meridian Gulf Holdings · 3 active engagements</div>
+              <div className="text-[15px] font-bold text-ink-900">Advisory Command Centre</div>
+              <div className="mt-0.5 text-[11.5px] text-ink-400">
+                Meridian Gulf Holdings · 3 active engagements
+              </div>
             </div>
-            <span className="hidden rounded-lg bg-accent px-2.5 py-1.5 text-[12px] font-semibold text-white sm:block">
+            <span className="hidden rounded-lg bg-accent px-3 py-2 text-[12.5px] font-semibold text-white shadow-glow sm:block">
               New brief
             </span>
           </div>
 
-          <div className="mt-3 grid grid-cols-3 gap-2">
+          <div className="mt-4 grid grid-cols-3 gap-2.5">
             {[
-              ['Studios run', '18'],
-              ['Deliverables', '7'],
-              ['Avg turnaround', '9 min'],
-            ].map(([k, v]) => (
-              <div key={k} className="rounded-lg border border-line bg-paper-50 p-2">
+              ['Studios run', '18', '+4 this week'],
+              ['Deliverables', '7', '3 exported'],
+              ['Avg turnaround', '9 min', 'per studio'],
+            ].map(([k, v, sub]) => (
+              <div key={k} className="rounded-xl border border-line-strong bg-paper-50 p-3">
                 <div className="text-[10px] uppercase tracking-wider text-ink-400">{k}</div>
-                <div className="mt-0.5 text-base font-bold text-ink-900">{v}</div>
+                <div className="mt-1 text-xl font-bold text-ink-900">{v}</div>
+                <div className="mt-0.5 text-[10px] text-ink-400">{sub}</div>
               </div>
             ))}
           </div>
 
-          <div className="mt-3 space-y-1.5">
+          <div className="mt-4 space-y-2">
             {[
-              ['Succession Planning', 'Complete', 'text-accent-ai'],
-              ['Total Rewards', 'Drafting', 'text-accent'],
-              ['Benchmarking', 'Queued', 'text-ink-400'],
-            ].map(([name, status, tone]) => (
+              ['Succession Planning', 'Leadership', 'Complete', 'text-accent-ai'],
+              ['Total Rewards', 'Rewards', 'Drafting', 'text-accent'],
+              ['Benchmarking', 'Analytics', 'Queued', 'text-ink-400'],
+              ['Workforce Planning', 'Analytics', 'Queued', 'text-ink-400'],
+            ].map(([name, cat, status, tone]) => (
               <div
                 key={name}
-                className="flex items-center justify-between rounded-lg border border-line bg-paper-50 px-2.5 py-2"
+                className="flex items-center justify-between rounded-xl border border-line-strong bg-paper-50 px-3 py-2.5"
               >
-                <span className="text-[12px] text-ink-700">{name}</span>
-                <span className={cn('text-[11px] font-semibold', tone)}>{status}</span>
+                <div>
+                  <div className="text-[12.5px] font-medium text-ink-900">{name}</div>
+                  <div className="text-[10px] text-ink-400">{cat}</div>
+                </div>
+                <span className={cn('text-[11.5px] font-semibold', tone)}>{status}</span>
               </div>
             ))}
           </div>
 
-          <div className="mt-3 rounded-lg border border-accent-ai/25 bg-accent-ai/[0.06] p-2.5">
-            <div className="flex items-start gap-2">
-              <Sparkles className="mt-0.5 h-3 w-3 shrink-0 text-accent-ai" />
-              <p className="text-[12px] leading-relaxed text-ink-700">
-                Bench coverage is <span className="font-semibold text-ink-900">27 points below</span>{' '}
-                peer median. Want me to draft the board narrative?
-              </p>
+          <div className="mt-auto pt-4">
+            <div className="rounded-xl border border-accent-ai/30 bg-accent-ai/[0.06] p-3">
+              <div className="flex items-start gap-2.5">
+                <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent-ai" />
+                <p className="text-[12.5px] leading-relaxed text-ink-700">
+                  Bench coverage is <span className="font-semibold text-ink-900">27 points below</span>{' '}
+                  peer median. Want me to draft the board narrative?
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -470,3 +497,4 @@ export function DashboardMock() {
     </div>
   )
 }
+
