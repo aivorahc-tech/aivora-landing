@@ -68,6 +68,8 @@ export interface Plan {
   highlights: string[]
   cta: string
   featured?: boolean
+  /** The CTA opens an email to sales instead of the sign-up flow. */
+  contactSales?: boolean
 }
 
 export const PLANS: Plan[] = [
@@ -101,6 +103,7 @@ export const PLANS: Plan[] = [
     seats: 'Unlimited seats',
     highlights: ['Everything in Professional', 'All 27 studios', 'Mobility & Scenarios', 'Succession & HiPo', 'AI Advisory chat', 'White-label exports'],
     cta: 'Talk to sales',
+    contactSales: true,
   },
 ]
 

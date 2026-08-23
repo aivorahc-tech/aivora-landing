@@ -1,34 +1,31 @@
 import { motion } from 'framer-motion'
 import { Check, Coins, ArrowRight } from 'lucide-react'
 import { Backdrop, Reveal, SectionHeading } from './ui/Primitives'
-import { PLANS } from '../lib/content'
 import { APP_URL, CONTACT_EMAIL } from '../lib/links'
 import { cn } from '../lib/cn'
 import { useParallax } from '../lib/parallax'
-
-const CREDIT_TIERS = [
-  { tier: 'Foundation', cost: 'Free', note: 'HC Framework, Document & Brand Workspace' },
-  { tier: 'Professional', cost: '5 credits', note: 'Strategy, Maturity, Benchmarking, Workforce Planning…' },
-  { tier: 'Enterprise', cost: '10 credits', note: 'Succession, HiPo, Total Rewards, Mobility…' },
-  { tier: 'Advisory', cost: '15 credits', note: 'Deck, Playbook and Infographic Studio' },
-]
+import { usePricing } from '../lib/pricing'
 
 export function Pricing() {
   const rail = useParallax<HTMLDivElement>({ distance: 50, direction: -1 })
+  // Plans, tiers and copy are managed from the admin dashboard and served by
+  // the app's public pricing endpoint; the bundled content is the fallback.
+  const { heading, lede, creditsNote, plans, creditTiers } = usePricing()
 
   return (
     <section id="pricing" className="relative overflow-hidden py-24 sm:py-32">
       <Backdrop variant="blue" />
 
       <div className="relative mx-auto max-w-shell px-5 sm:px-8">
-        <SectionHeading
-          eyebrow="Pricing"
-          title="Start free. Pay when it earns its keep."
-          lede="Every plan includes the full onboarding, Challenge Brief and Document Workspace. What changes is how many studios you can reach and how many runs you get."
-        />
+        <SectionHeading eyebrow="Pricing" title={heading} lede={lede} />
 
-        <div className="mt-16 grid items-start gap-5 lg:grid-cols-3">
-          {PLANS.map((plan, i) => (
+        <div
+          className={cn(
+            'mt-16 grid items-start gap-5',
+            plans.length === 2 ? 'lg:grid-cols-2' : plans.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3',
+          )}
+        >
+          {plans.map((plan, i) => (
             <Reveal key={plan.key} delay={i * 0.08}>
               <div
                 className={cn(
@@ -63,7 +60,7 @@ export function Pricing() {
                   <div className="mt-1 text-[12px] text-ink-400">{plan.seats}</div>
 
                   <a
-                    href={plan.key === 'enterprise' ? `mailto:${CONTACT_EMAIL}` : `${APP_URL}/signup`}
+                    href={plan.contactSales ? `mailto:${CONTACT_EMAIL}` : `${APP_URL}/signup`}
                     className={cn(
                       'group mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-[14.5px] font-semibold transition-colors',
                       plan.featured
@@ -101,14 +98,10 @@ export function Pricing() {
               <Coins className="h-4 w-4 text-accent" />
               <h3 className="text-[15.5px] font-bold text-ink-900">How credits work</h3>
             </div>
-            <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-ink-500">
-              Running a studio spends credits from your monthly allocation. Heavier studios cost more
-              because they read more evidence and produce more. Top up any time. Unused allocation
-              does not roll over.
-            </p>
+            <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-ink-500">{creditsNote}</p>
 
             <div className="mt-5 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-              {CREDIT_TIERS.map(c => (
+              {creditTiers.map(c => (
                 <div key={c.tier} className="bg-white p-4">
                   <div className="text-[11px] font-bold uppercase tracking-wider text-ink-400">
                     {c.tier}
