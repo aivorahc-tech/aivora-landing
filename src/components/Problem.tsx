@@ -15,7 +15,7 @@ const AFTER = [
   'Captured once in onboarding; every studio and brief reads from it',
   'A first full draft in minutes, from the same context',
   'Benchmarks pulled from stored profiles with the source attached',
-  'Export renders straight into your brand kit: PPTX, PDF, DOCX',
+  'Export renders straight into your brand kit: PPTX, PDF, DOCX, HTML',
   'Every claim carries its evidence, so the partner can defend it',
 ]
 

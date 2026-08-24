@@ -2,8 +2,8 @@ import { Counter, Reveal } from './ui/Primitives'
 
 const METRICS = [
   { to: 27, suffix: '', label: 'HC studios', sub: 'Foundation to Advisory' },
-  { to: 5, suffix: '-step', label: 'Client onboarding', sub: 'captured once, reused everywhere' },
-  { to: 3, suffix: '', label: 'Export formats', sub: 'PPTX · PDF · DOCX' },
+  { to: 1, suffix: '', label: 'Guided client onboarding', sub: 'Context captured once, reused everywhere' },
+  { to: 4, suffix: '', label: 'Export formats', sub: 'PPTX · PDF · DOCX · HTML' },
   { to: 100, suffix: '%', label: 'Sourced claims', sub: 'evidence trail on every line' },
 ]
 

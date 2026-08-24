@@ -97,7 +97,7 @@ const ANATOMY = [
   { icon: Layers, title: 'Structured, not conversational', body: 'Executive summary, findings, maturity or benchmark view, recommendations, phased roadmap. The same skeleton every time, so a reviewer knows where to look.' },
   { icon: Quote, title: 'Sourced line by line', body: 'Each claim links back to the evidence it came from: a survey page, a benchmark profile, a row in the org chart. Anything ungrounded is flagged rather than filled in.' },
   { icon: Palette, title: 'Rendered in your brand', body: 'The Brand Workspace holds logo, colours and type. Export pushes the deliverable through it, so nothing arrives looking like a tool made it.' },
-  { icon: FileText, title: 'Three formats, one click', body: 'PPTX for the room, PDF for the pack, DOCX when legal wants to redline it. Enterprise strips every Aivora mark for white-label delivery.' },
+  { icon: FileText, title: 'Four formats, one click', body: 'PPTX for the room, PDF for the pack, DOCX when legal wants to redline it, HTML when it needs to be interactive. Enterprise strips every Aivora mark for white-label delivery.' },
 ]
 
 export function Deliverable() {
@@ -168,6 +168,7 @@ export function Deliverable() {
               <Pill className="border-accent/25 bg-accent/10 text-accent">PPTX</Pill>
               <Pill className="border-accent/25 bg-accent/10 text-accent">PDF</Pill>
               <Pill className="border-accent/25 bg-accent/10 text-accent">DOCX</Pill>
+              <Pill className="border-accent/25 bg-accent/10 text-accent">HTML</Pill>
               <Pill className="border-accent-ai/25 bg-accent-ai/10 text-accent-ai">
                 <ShieldCheck className="h-3 w-3" /> Sourced
               </Pill>

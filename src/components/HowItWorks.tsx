@@ -48,7 +48,7 @@ const STEPS: Step[] = [
     icon: Download,
     title: 'Ship it under your brand',
     desc: 'Out comes a structured deliverable: summary, findings, maturity view, recommendations and a phased roadmap, all rendered through your brand kit and ready for the room.',
-    detail: ['PPTX, PDF and DOCX', 'Your logo, colours and fonts', 'White-label on Enterprise'],
+    detail: ['PPTX, PDF, DOCX and HTML', 'Your logo, colours and fonts', 'White-label on Enterprise'],
     mock: <DeliverableMock />,
     url: 'app.aivorahc.com/exports',
   },

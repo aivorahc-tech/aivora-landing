@@ -6,7 +6,7 @@
  */
 export const APP_URL: string = import.meta.env.VITE_APP_URL ?? 'https://app.aivorahc.com'
 
-export const CONTACT_EMAIL = 'hello@aivorahc.com'
+export const CONTACT_EMAIL = 'info@aivorahc.com'
 
 /**
  * The app's public API, used for the admin-managed pricing the page renders.

@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import {
   Building2, Check, ChevronRight, FileText, Sparkles, Users, Target,
-  BarChart3, ShieldCheck, Quote, Download, Presentation, FileType2,
+  BarChart3, ShieldCheck, Quote, Download, Presentation, FileType2, Code2,
 } from 'lucide-react'
 import { cn } from '../../lib/cn'
 
@@ -15,6 +15,26 @@ import { cn } from '../../lib/cn'
  */
 
 /* ── Shared bits ─────────────────────────────────────────────────────── */
+
+/**
+ * Every benchmark number in these mocks comes from the fictional Meridian Gulf
+ * worked example. Anywhere one is on screen this badge has to be too, so a
+ * visitor never reads a demo figure as a real peer statistic.
+ */
+function IllustrativeBadge({ className }: { className?: string }) {
+  return (
+    <span
+      className={cn(
+        'inline-flex items-center gap-1 rounded-md border border-line-strong bg-paper-100 px-1.5 py-0.5',
+        'font-mono text-[10px] font-medium uppercase tracking-wider text-ink-400',
+        className,
+      )}
+    >
+      Illustrative example
+    </span>
+  )
+}
+
 
 function Field({ label, value, accent }: { label: string; value: string; accent?: boolean }) {
   return (
@@ -50,7 +70,7 @@ function Chip({ children, on }: { children: React.ReactNode; on?: boolean }) {
   )
 }
 
-/* ── 1. Onboarding — the 5-step client profile ───────────────────────── */
+/* ── 1. Onboarding — the guided client profile ───────────────────────── */
 
 const ONBOARDING_STEPS = ['Organisation', 'Priorities', 'Workforce', 'Evidence', 'Review']
 
@@ -80,7 +100,7 @@ export function OnboardingMock() {
         ))}
       </div>
       <div className="mt-2 flex justify-between text-[11px] text-ink-400">
-        <span>Step 3 of 5 · Workforce context</span>
+        <span>Step 2 of 3 · Workforce context</span>
         <span className="text-accent-ai">Autosaved</span>
       </div>
 
@@ -129,7 +149,7 @@ export function BriefMock() {
           <span className="text-[14px] font-semibold text-ink-900">Challenge Brief</span>
         </div>
         <span className="rounded-full border border-line-strong bg-paper-100 px-2 py-0.5 text-[11px] text-ink-500">
-          Step 4 of 7
+          Step 3 of 4
         </span>
       </div>
 
@@ -239,6 +259,7 @@ export function StudioRunMock() {
       <div className="mt-4 rounded-xl border border-line-strong bg-paper-50 p-3">
         <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-ink-400">
           <Quote className="h-3 w-3" /> Evidence trail
+          <IllustrativeBadge className="ml-auto" />
         </div>
         <div className="mt-2 space-y-1.5">
           {[
@@ -289,7 +310,11 @@ export function DeliverableMock() {
         </span>
       </div>
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+      <div className="mt-3 flex justify-end">
+        <IllustrativeBadge />
+      </div>
+
+      <div className="mt-2 grid gap-3 sm:grid-cols-3">
         {[
           { k: 'Bench coverage', v: '31%', d: 'vs 58% peer median', tone: 'text-signal-risk' },
           { k: 'Roles at risk', v: '12', d: 'of 40 critical roles', tone: 'text-signal-warn' },
@@ -358,6 +383,7 @@ export function DeliverableMock() {
           { icon: Presentation, label: 'PPTX' },
           { icon: FileText, label: 'PDF' },
           { icon: FileType2, label: 'DOCX' },
+          { icon: Code2, label: 'HTML' },
         ].map(f => (
           <span
             key={f.label}
@@ -489,6 +515,9 @@ export function DashboardMock() {
                   Bench coverage is <span className="font-semibold text-ink-900">27 points below</span>{' '}
                   peer median. Want me to draft the board narrative?
                 </p>
+              </div>
+              <div className="mt-2 flex justify-end">
+                <IllustrativeBadge />
               </div>
             </div>
           </div>

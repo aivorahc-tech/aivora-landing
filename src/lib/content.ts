@@ -90,7 +90,7 @@ export const PLANS: Plan[] = [
     period: '/month',
     description: 'Boutique advisory firms running full HC framework reviews with branded deliverables.',
     seats: 'Up to 15 seats',
-    highlights: ['Everything in Starter', 'Framework Review', 'Benchmarking', 'Executive Deck Generator', 'PPTX / PDF / DOCX export'],
+    highlights: ['Everything in Starter', 'Framework Review', 'Benchmarking', 'Executive Deck Generator', 'PPTX / PDF / DOCX / HTML export'],
     cta: 'Start 14-day trial',
     featured: true,
   },
@@ -110,15 +110,15 @@ export const PLANS: Plan[] = [
 export const FAQS = [
   {
     q: 'Does the AI invent the numbers?',
-    a: 'No. Every studio runs against the client context you captured in onboarding plus whatever evidence you uploaded: policies, survey exports, org charts, benchmark profiles. Claims in the output carry an evidence trail back to the source, and anything the model could not ground is flagged rather than filled in.',
+    a: 'No. Every studio runs against the client context you captured in onboarding plus whatever evidence you uploaded: policies, survey exports, org charts, benchmark profiles. Evidence-backed claims are source-linked. Unsupported conclusions are flagged.',
   },
   {
     q: 'What exactly comes out the other end?',
-    a: 'A structured deliverable: executive summary, findings, a maturity or benchmark view, recommendations and a phased roadmap, rendered to PPTX, PDF or DOCX under your brand kit. Not a wall of chat text you then have to reformat.',
+    a: 'A structured deliverable: executive summary, findings, a maturity or benchmark view, recommendations and a phased roadmap, rendered to PPTX, PDF, DOCX or interactive HTML under your brand kit. Not a wall of chat text you then have to reformat.',
   },
   {
     q: 'Do I have to re-enter the client context for every studio?',
-    a: 'Once, in the 5-step onboarding. Industry, region, workforce profile, priorities and evidence preferences are stored on the client profile, and every studio and Challenge Brief reads from it. Change the profile and the next run picks it up.',
+    a: 'Once, in the guided onboarding. Industry, region, workforce profile, priorities and evidence preferences are stored on the client profile, and every studio and Challenge Brief reads from it. Change the profile and the next run picks it up.',
   },
   {
     q: 'Can I use my own branding?',

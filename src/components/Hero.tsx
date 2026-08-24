@@ -58,7 +58,7 @@ export function Hero() {
             <h1 className="text-display font-bold">
               <span className="text-ink-900">One client context.</span>
               <br />
-              <span className="text-gradient">Board-ready in minutes.</span>
+              <span className="text-gradient">From evidence to board-ready in minutes.</span>
             </h1>
           </Reveal>
 
